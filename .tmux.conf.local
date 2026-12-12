@@ -439,6 +439,11 @@ bind 0 select-window -t :=0
 # make pane numbering consistent with windows
 setw -g pane-base-index 0
 
+# send extended keys only to programs that ask for them, like nvim
+#   - Oh my tmux! forces them on every program under Ghostty, and zsh does not
+#     understand them: Shift+Space typed ";2u" instead of a space
+set -s extended-keys on
+
 # -- tpm -----------------------------------------------------------------------
 
 # while I don't use tpm myself, many people requested official support so here
