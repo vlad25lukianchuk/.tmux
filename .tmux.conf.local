@@ -411,7 +411,7 @@ tmux_conf_urlscan_options="--compact --dedupe"
 # bind c new-window -c '#{pane_current_path}' #!important
 
 # display a message after toggling mouse support
-bind m run "cut -c3- '#{TMUX_CONF}' | sh -s _toggle_mouse" \; display 'mouse #{?#{mouse},on,off}'
+bind m set -gF mouse '#{?mouse,off,on}' \; display 'mouse #{?#{mouse},on,off}'
 
 # bigger scrollback
 set -g history-limit 10000
@@ -431,7 +431,10 @@ set -g allow-rename off
 set -g status-position top
 
 # start windows numbering at 0
+#   - Oh my tmux! numbers from 1 and binds <prefix> 0 to window 10, so that
+#     binding has to be pointed back at window 0 too
 set -g base-index 0
+bind 0 select-window -t :=0
 
 # make pane numbering consistent with windows
 setw -g pane-base-index 0
